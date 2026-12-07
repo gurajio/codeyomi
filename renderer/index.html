@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+<link rel="stylesheet" href="../node_modules/@highlightjs/cdn-assets/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="../node_modules/@highlightjs/cdn-assets/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="style.css">
+<title>codeyomi</title>
+</head>
+<body>
+<header id="top">
+  <button id="btnOpen" title="フォルダを開く (⌘O)">📂 フォルダを開く</button>
+  <span id="folderName" class="mut"></span>
+  <span class="spacer"></span>
+  <span id="keyhint" class="mut"></span>
+  <label class="mut">AI:
+    <select id="provider"><option value="claude">Claude</option><option value="codex">Codex (GPT)</option></select>
+  </label>
+  <button id="btnSettings" title="設定 (⌘,)">⚙︎ 設定</button>
+</header>
+
+<div id="main">
+  <aside id="side">
+    <input id="filter" type="search" placeholder="ファイルを検索">
+    <div id="tree"></div>
+  </aside>
+  <section id="viewer">
+    <div id="vhead">
+      <span id="vpath" class="mono">ファイルを選んでください</span>
+      <span class="spacer"></span>
+      <select id="jump" title="このファイルの関数・クラスへ移動"></select>
+    </div>
+    <div id="code" tabindex="0"></div>
+  </section>
+  <div id="resizer" title="ドラッグで幅を変更"></div>
+  <aside id="ai">
+    <div id="aihead"><b>AI 解説</b><span class="spacer"></span><button id="btnClear" class="small">すべてクリア</button></div>
+    <div id="cards"><div id="aiempty" class="mut"></div></div>
+  </aside>
+</div>
+
+<div id="welcome" class="overlay">
+  <div class="wbox">
+    <h1>🧭 codeyomi</h1>
+    <p class="mut">フォルダを開いてコードを選択し、ショートカットを押すと AI が解説します。</p>
+    <button id="btnOpen2" class="primary">📂 フォルダを開く</button>
+    <div id="recent"></div>
+    <div id="wkeys" class="mut"></div>
+  </div>
+</div>
+
+<div id="settings" class="overlay hidden">
+  <div class="sbox">
+    <div class="shead"><h2>設定</h2><span class="spacer"></span><button id="sCancel">キャンセル</button><button id="sSave" class="primary">保存</button></div>
+    <div class="sbody" id="sbody"></div>
+  </div>
+</div>
+
+<div id="loading" class="overlay hidden"><div class="wbox"><div class="spin"></div><p id="loadingMsg">解析中…</p></div></div>
+<div id="toast"></div>
+
+<script src="../node_modules/@highlightjs/cdn-assets/highlight.min.js"></script>
+<script src="../node_modules/marked/lib/marked.umd.js"></script>
+<script src="../node_modules/dompurify/dist/purify.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
