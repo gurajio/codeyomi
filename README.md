@@ -102,3 +102,7 @@ python3 codemap.py /path/to/repo --ai             # 重要ファイルの関数�
 # 自動テスト（アプリを起動 → フォルダを開く → 行を選択 → ⌘E → スクリーンショット）
 CE_SELFTEST='{"folder":"/path/to/repo","file":"src/app.py","start":10,"end":20,"outDir":"/tmp/out"}' npm start
 ```
+
+## ライセンス
+
+[MIT](LICENSE)
