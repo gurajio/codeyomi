@@ -26,7 +26,7 @@
 ## インストールと起動
 
 ```bash
-git clone https://github.com/<your-name>/codeyomi.git
+git clone https://github.com/gurajio/codeyomi.git
 cd codeyomi
 npm install
 npm start
